@@ -9,6 +9,9 @@
     --line: #cecfea;
     --gutter: clamp(24px, 6vw, 110px);
     --space: clamp(24px, 5vh, 58px);
+    --deck-logo-width: clamp(94px, 9.5vw, 145px);
+    --deck-logo-inset: clamp(9px, 2.2vh, 24px);
+    --deck-footer: calc(var(--deck-logo-inset) + var(--deck-logo-width) / 2 + 12px);
     --slide-title: clamp(36px, 5.4vw, 92px);
     --body: clamp(18px, 2.15vw, 34px);
 }
@@ -33,6 +36,15 @@ button { font: inherit; }
 
 .slides-container { position: relative; height: 100%; }
 
+.deck-logo {
+    position: absolute;
+    z-index: 3;
+    inset: auto auto var(--deck-logo-inset) var(--gutter);
+    width: var(--deck-logo-width);
+    height: auto;
+    pointer-events: none;
+}
+
 .slide {
     position: absolute;
     inset: 0;
@@ -40,7 +52,7 @@ button { font: inherit; }
     flex-direction: column;
     overflow: hidden;
     isolation: isolate;
-    padding: var(--space) var(--gutter);
+    padding: var(--space) var(--gutter) var(--deck-footer);
     background: var(--paper);
     visibility: hidden;
     opacity: 0;
@@ -89,13 +101,11 @@ p, dd { color: var(--muted); font-size: var(--body); }
 
 .cover-copy h1 {
     margin: .25em 0;
-    font-size: clamp(57px, 8.65vw, 154px);
+    font-size: clamp(50px, 8.5vw, 148px);
     line-height: .96;
-    letter-spacing: -.07em;
+    letter-spacing: -.035em;
 }
 
-.cover-copy h1 span { color: var(--accent); }
-.cover-copy h1 span, .cover-semester { display: block; }
 .cover-semester { margin-top: 1.25em; font-weight: 700; }
 
 .cover-art {
@@ -583,8 +593,9 @@ p, dd { color: var(--muted); font-size: var(--body); }
 @media (max-width: 760px) {
     :root { --space: clamp(20px, 4vh, 36px); }
     .cover-copy { width: 100%; }
-    .cover-art { inset: auto 0 0; height: 40%; }
-    .cover-illustration { width: min(84vw, 46vh); }
+    .cover-copy h1 { font-size: clamp(41px, 13.2vw, 84px); }
+    .cover-art { inset: auto 0 0; height: 45%; padding-bottom: var(--deck-footer); }
+    .cover-illustration { width: min(84vw, 34vh); }
     .slide-hero .slide-content { margin: auto 0 max(43svh, 225px); }
     .updates-intro h2 { font-size: clamp(40px, 12.5vw, 72px); }
     .team-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -625,6 +636,14 @@ p, dd { color: var(--muted); font-size: var(--body); }
     .roles-grid { grid-template-columns: 1fr; }
     .roles-grid div:nth-child(odd) { border-right: 0; }
     .roles-grid div + div { border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 760px) and (max-height: 700px) {
+    .slide {
+        bottom: var(--deck-footer);
+        padding-bottom: var(--space);
+    }
+    .cover-art { padding-bottom: 0; }
 }
 
 @media (max-height: 620px) and (min-width: 761px) {
