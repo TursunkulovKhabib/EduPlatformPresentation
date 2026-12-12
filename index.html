@@ -3,487 +3,239 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HSSE Platform | Presentation</title>
-
+    <title>HSSE Education Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
-
-    <style>
-        /* ===== ДОПОЛНИТЕЛЬНЫЕ СТИЛИ ДЛЯ НОВЫХ СЛАЙДОВ ===== */
-
-        /* BADGE ДЛЯ РОЛЕЙ */
-        .badge {
-            display: inline-block;
-            padding: 3px 10px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        .badge-lead { background: rgba(91,108,249,0.2); color: #5b6cf9; border: 1px solid rgba(91,108,249,0.4); }
-        .badge-full { background: rgba(192,132,252,0.2); color: #c084fc; border: 1px solid rgba(192,132,252,0.4); }
-        .badge-front { background: rgba(34,197,94,0.2); color: #22c55e; border: 1px solid rgba(34,197,94,0.4); }
-        .badge-back { background: rgba(251,146,60,0.2); color: #fb923c; border: 1px solid rgba(251,146,60,0.4); }
-
-        /* КОМАНДА — 5 человек, 3+2 */
-        .team-grid-5 {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-            width: 100%;
-        }
-        .team-row-top {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-            width: 100%;
-        }
-        .team-row-bottom {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-            width: 60%;
-            margin: 0 auto;
-        }
-        .team-member-new {
-            background: var(--card-bg);
-            padding: 1.2rem;
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-        .team-member-new:hover {
-            background: rgba(255,255,255,0.05);
-            border-color: var(--accent);
-            transform: translateY(-6px);
-        }
-        .team-member-new img {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-bottom: 0.8rem;
-            border: 3px solid var(--accent);
-        }
-        .team-member-new .member-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--text); }
-
-        /* ИЗМЕНЕНИЯ С 1 СЕМЕСТРА */
-        .changes-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1rem;
-            width: 100%;
-        }
-        .change-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.3rem 1.5rem;
-            display: flex;
-            gap: 1rem;
-            align-items: flex-start;
-            transition: all 0.3s ease;
-        }
-        .change-card:hover { border-color: var(--accent); background: rgba(255,255,255,0.04); }
-        .change-emoji { font-size: 1.8rem; flex-shrink: 0; }
-        .change-title { font-weight: 700; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
-        .change-card p { font-size: 0.88rem; margin: 0; line-height: 1.4; }
-
-        /* ВОЗМОЖНОСТИ ПЛАТФОРМЫ */
-        .features-platform-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem;
-            width: 100%;
-        }
-        .platform-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.5rem;
-            text-align: center;
-            transition: all 0.4s ease;
-        }
-        .platform-card:hover { border-color: var(--accent); transform: translateY(-6px); background: rgba(255,255,255,0.05); }
-        .platform-card .emoji { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
-        .platform-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.4rem; }
-        .platform-card p { font-size: 0.9rem; margin: 0; line-height: 1.4; }
-
-        /* KINESCOPE СЛАЙД */
-        .kinescope-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            width: 100%;
-            align-items: center;
-        }
-        .kinescope-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(255, 87, 34, 0.15);
-            border: 1px solid rgba(255, 87, 34, 0.3);
-            border-radius: 8px;
-            padding: 6px 14px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #ff7043;
-            margin-bottom: 1rem;
-        }
-        .kinescope-features { display: flex; flex-direction: column; gap: 0.8rem; }
-        .k-row {
-            display: flex; gap: 0.8rem; align-items: flex-start;
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 10px; padding: 0.9rem 1rem;
-            transition: all 0.3s ease;
-        }
-        .k-row:hover { border-color: #ff7043; background: rgba(255,112,67,0.06); }
-        .k-icon { font-size: 1.4rem; flex-shrink: 0; }
-        .k-text-title { font-weight: 700; font-size: 0.9rem; color: #ff7043; }
-        .k-text p { font-size: 0.85rem; margin: 0; line-height: 1.3; color: var(--text-gray); }
-        .vs-box {
-            background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px;
-            padding: 1.5rem; text-align: center;
-        }
-        .vs-box h4 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-gray); margin-bottom: 1rem; }
-        .vs-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-size: 0.88rem; }
-        .vs-old { color: #ef4444; text-decoration: line-through; }
-        .vs-new { color: #22c55e; font-weight: 700; }
-        .vs-arrow { color: var(--text-gray); }
-
-        /* ЮКАССА СЛАЙД */
-        .yukassa-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 2rem;
-            width: 100%;
-            align-items: start;
-        }
-        .yukassa-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 16px; padding: 1.5rem;
-        }
-        .yukassa-card h3 { font-size: 1rem; color: var(--accent); font-weight: 700; margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; }
-        .yukassa-card p { font-size: 0.9rem; line-height: 1.5; }
-        .warning-card {
-            border-color: rgba(251,146,60,0.4) !important;
-            background: rgba(251,146,60,0.05) !important;
-        }
-        .warning-card h3 { color: #fb923c !important; }
-        .info-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
-        .info-list li { font-size: 0.88rem; color: var(--text-gray); display: flex; gap: 0.5rem; align-items: flex-start; }
-        .info-list li::before { content: "•"; color: var(--accent); font-weight: 900; }
-
-        /* АРХИТЕКТУРА БЭКЕНДА */
-        .arch-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            width: 100%;
-        }
-        .arch-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 12px; padding: 1.1rem; text-align: center;
-            transition: all 0.3s ease;
-        }
-        .arch-card:hover { border-color: var(--accent); background: rgba(91,108,249,0.08); transform: translateY(-4px); }
-        .arch-card .arch-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-        .arch-card .arch-name { font-weight: 700; font-size: 0.9rem; color: var(--text); margin-bottom: 0.3rem; }
-        .arch-card .arch-ver { font-size: 0.78rem; color: var(--accent); }
-
-        /* ФРОНТЕНД СЛАЙД */
-        .frontend-compare {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 1.5rem;
-            align-items: center;
-            width: 100%;
-        }
-        .fe-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 16px; padding: 1.5rem; text-align: center;
-        }
-        .fe-old { border-color: rgba(239,68,68,0.3); }
-        .fe-old h3 { color: #ef4444; }
-        .fe-new { border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.04); }
-        .fe-new h3 { color: #22c55e; }
-        .fe-arrow { font-size: 2.5rem; color: var(--accent); text-align: center; }
-        .fe-list { list-style: none; padding: 0; margin: 0.8rem 0 0; display: flex; flex-direction: column; gap: 0.4rem; }
-        .fe-list li { font-size: 0.88rem; color: var(--text-gray); }
-
-        /* АУТЕНТИФИКАЦИЯ */
-        .auth-flow {
-            display: flex; gap: 0.8rem; align-items: center;
-            justify-content: center; flex-wrap: wrap; width: 100%;
-            margin-bottom: 1.5rem;
-        }
-        .auth-step {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 12px; padding: 0.8rem 1rem; text-align: center;
-            font-size: 0.88rem; font-weight: 600; min-width: 110px;
-            transition: all 0.3s ease;
-        }
-        .auth-step:hover { border-color: var(--accent); }
-        .auth-arrow { color: var(--accent); font-size: 1.3rem; }
-        .auth-methods-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1rem; width: 100%;
-        }
-        .auth-method {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 14px; padding: 1.2rem; text-align: center;
-            transition: all 0.3s ease;
-        }
-        .auth-method:hover { border-color: var(--accent); transform: translateY(-4px); }
-        .auth-method .am-icon { font-size: 2rem; margin-bottom: 0.5rem; }
-        .auth-method .am-title { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.3rem; }
-        .auth-method p { font-size: 0.82rem; margin: 0; }
-
-        /* БЕТА-ЗАПУСК */
-        .beta-launch {
-            text-align: center; width: 100%;
-        }
-        .beta-badge {
-            display: inline-block; background: rgba(34,197,94,0.15);
-            border: 1px solid rgba(34,197,94,0.4); color: #22c55e;
-            padding: 6px 18px; border-radius: 20px; font-size: 0.85rem;
-            font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-        .beta-info {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem; margin-top: 1.5rem; width: 100%;
-        }
-        .beta-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 14px; padding: 1.3rem; text-align: center;
-            transition: all 0.3s ease;
-        }
-        .beta-card:hover { border-color: #22c55e; transform: translateY(-4px); }
-        .beta-card .beta-emoji { font-size: 2rem; margin-bottom: 0.6rem; }
-        .beta-card h4 { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.3rem; }
-        .beta-card p { font-size: 0.85rem; margin: 0; }
-
-        /* ПЛАНЫ НА БУДУЩЕЕ */
-        .future-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem; width: 100%; margin-top: 0.5rem;
-        }
-        .future-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 16px; padding: 1.4rem; text-align: center;
-            transition: all 0.4s ease; position: relative; overflow: hidden;
-        }
-        .future-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-            background: linear-gradient(90deg, #5b6cf9, #c084fc);
-        }
-        .future-card:hover { transform: translateY(-8px); border-color: var(--accent); background: rgba(91,108,249,0.06); }
-        .future-card .future-num { font-size: 2rem; font-weight: 800; color: var(--accent); opacity: 0.3; margin-bottom: 0.3rem; }
-        .future-card .future-emoji { font-size: 2rem; margin-bottom: 0.6rem; }
-        .future-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
-        .future-card p { font-size: 0.83rem; margin: 0; line-height: 1.4; }
-
-        /* МОНИТОРИНГ */
-        .monitoring-grid {
-            display: grid; grid-template-columns: repeat(3, 1fr);
-            gap: 1.2rem; width: 100%;
-        }
-        .mon-card {
-            background: var(--card-bg); border: 1px solid var(--border);
-            border-radius: 14px; padding: 1.3rem; text-align: center;
-            transition: all 0.3s ease;
-        }
-        .mon-card:hover { border-color: var(--accent); transform: translateY(-5px); }
-        .mon-card .mon-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
-        .mon-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
-        .mon-card p { font-size: 0.85rem; margin: 0; }
-
-        /* КОМАНДА — 5 человек узкая версия */
-        @media (max-width: 900px) {
-            .team-row-top { grid-template-columns: repeat(2, 1fr); }
-            .team-row-bottom { width: 100%; }
-            .arch-grid { grid-template-columns: repeat(2, 1fr); }
-            .frontend-compare { grid-template-columns: 1fr; }
-            .fe-arrow { transform: rotate(90deg); }
-            .future-grid { grid-template-columns: repeat(2, 1fr); }
-            .kinescope-layout { grid-template-columns: 1fr; }
-            .yukassa-layout { grid-template-columns: 1fr; }
-        }
-    
-        .updates-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 18px; width: 100%; }
-        .updates-card { padding: 20px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg); }
-        .updates-card p { font-size: clamp(.9rem, 1.3vw, 1.05rem); }
-        .updates-shot { display: grid; gap: 12px; width: 100%; min-width: 0; padding: 12px; text-align: left; color: var(--text); font: inherit; background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; cursor: zoom-in; }
-        .updates-shot img { width: 100%; aspect-ratio: 16/10; object-fit: contain; }
-        .updates-shot:focus-visible { outline: 2px solid var(--accent); }
-        .demo-caption { margin-top: 18px; }
-        @media (max-width: 768px) { .slide-content:has(.updates-grid) { overflow-y: auto; justify-content: flex-start; } .updates-grid { grid-template-columns: 1fr; } }
-    
-    .deck-icon { color: #bba0ff; width: 30px; height: 30px; flex: none; vertical-align: middle; }
-    .updates-card > .deck-icon, .future-card > .deck-icon { margin-bottom: 12px; }
-    .updates-card { background: linear-gradient(150deg, rgba(162,117,255,.13), rgba(162,117,255,.025)); border-color: rgba(187,160,255,.22); }
-    .history-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; width: 100%; }
-    .history-feature { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(20px,4vw,48px); border: 1px solid #7350b8; border-radius: 22px; background: radial-gradient(ellipse at top left,#432979,#211638 80%); }
-    .history-feature .deck-icon { width: 52px; height: 52px; }
-    .history-feature h3 { font-size: clamp(1.55rem, 3vw, 2.7rem); margin: 0; }
-    .history-feature p { color: #dfd3f4; }
-    .history-stack { display: grid; gap: 12px; }
-    .history-stack article { display: flex; gap: 14px; align-items: flex-start; }
-    .history-stack article .deck-icon { margin: 0; }
-    @media (max-width: 768px) { .history-layout { grid-template-columns: 1fr; } .history-slide .slide-content { overflow-y: auto; justify-content: flex-start; } }
-    
-        .team-row-bottom { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
-        .team-portrait { position: relative; width: 100px; height: 100px; margin: 0 auto .8rem; overflow: hidden; border: 3px solid var(--accent); border-radius: 50%; }
-        .team-member-new .team-portrait img { position: absolute; width: 240%; max-width: none; height: auto; left: -81%; top: -1%; border: 0; border-radius: 0; margin: 0; }
-        @media (max-width: 900px) {
-            .team-row-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .slide-content:has(.team-row-bottom) { overflow-y: auto; justify-content: flex-start; }
-        }
-    
-        .slide { isolation: isolate; overflow: hidden; }
-        .slide-emblem {
-            position: absolute; z-index: -1; pointer-events: none;
-            width: min(77vmin, 760px); height: auto; aspect-ratio: 1;
-            right: 3%; top: 50%; overflow: visible; opacity: .23;
-            transform: translateY(-50%) perspective(850px) rotateX(12deg) rotateY(-22deg) rotateZ(-12deg);
-            filter: drop-shadow(0 18px 30px #100827) drop-shadow(0 0 28px #634acb);
-            mask-image: radial-gradient(ellipse, #000 30%, #000a 60%, transparent 82%);
-        }
-        .slide:nth-of-type(even) .slide-emblem {
-            right: auto; left: 3%;
-            transform: translateY(-50%) perspective(850px) rotateX(12deg) rotateY(22deg) rotateZ(12deg);
-        }
-        .slide.active .slide-emblem { animation: emblem-shimmer 9s ease-in-out infinite alternate; }
-        @keyframes emblem-shimmer {
-            from { opacity: .18; filter: drop-shadow(0 18px 30px #100827) drop-shadow(0 0 20px #543ab6); }
-            to { opacity: .29; filter: drop-shadow(0 18px 30px #100827) drop-shadow(0 0 35px #9476f8) hue-rotate(14deg); }
-        }
-        @media (max-width: 768px) {
-            .slide .slide-emblem { width: 88vw; }
-            .slide.active .slide-emblem { opacity: .16; animation: none; }
-        }
-        @media (prefers-reduced-motion: reduce) { .slide.active .slide-emblem { animation: none; } }
-    </style>
 </head>
 <body>
-
-<!-- LIGHTBOX -->
 <div id="lightbox" class="lightbox">
     <div class="lightbox-overlay"></div>
     <div class="lightbox-content">
-        <img id="lightbox-img" src="" alt="Full Screen Image">
-        <button class="close-btn">
-            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 10L30 30M30 10L10 30" stroke="white" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-        </button>
+        <img id="lightbox-img" alt="Скриншот платформы в полном размере">
+        <button class="close-btn" type="button" aria-label="Закрыть скриншот">×</button>
     </div>
 </div>
 
 <main class="slides-container">
-
-    <!-- СЛАЙД 1: ТИТУЛЬНЫЙ -->
-    <section class="slide slide-hero active"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-0" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l7-4 7 4-7 4zm0 4 7 4 7-4m-14 4 7 4 7-4" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M5 8l7-4 7 4-7 4zm0 4 7 4 7-4m-14 4 7 4 7-4" stroke="url(#emblem-0)" stroke-width="1.65"/><path d="M5 8l7-4 7 4-7 4zm0 4 7 4 7-4m-14 4 7 4 7-4" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg>
+    <section class="slide slide-hero active">
+        <div class="cover-art" aria-hidden="true">
+            <div class="cover-illustration"><img src="images/update-landing.jpg" alt=""></div>
+        </div>
         <div class="slide-content">
-            <h1 class="reveal-text stagger-text">HSSE<br><span class="gradient-text">EDUCATION</span><br>PLATFORM</h1>
-            <p class="subtitle reveal-text" style="transition-delay: 0.2s;">Образовательная платформа нового поколения</p>
-            <div class="team-intro reveal-text" style="transition-delay: 0.4s;">
-                <p><strong>3 СЕМЕСТР ПРОЕКТА</strong></p>
-                <p>Полный рефакторинг · Новые технологии · Бета-запуск</p>
+            <div class="cover-copy reveal-text">
+                <p class="eyebrow">Проектный практикум ВШПИ</p>
+                <h1>HSSE <span>Education</span> Platform</h1>
+                <p class="cover-semester">Третий семестр проекта</p>
             </div>
         </div>
     </section>
 
-    <!-- СЛАЙД 2: КОМАНДА -->
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-1" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-6 8v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2m1-14a3 3 0 0 1 0 6m2 3a3 3 0 0 1 3 3v2" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-6 8v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2m1-14a3 3 0 0 1 0 6m2 3a3 3 0 0 1 3 3v2" stroke="url(#emblem-1)" stroke-width="1.65"/><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-6 8v-2a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v2m1-14a3 3 0 0 1 0 6m2 3a3 3 0 0 1 3 3v2" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg>
+    <section class="slide slide-team">
         <div class="slide-content">
             <h2 class="reveal-text">Команда проекта</h2>
-            <div class="team-grid-5">
-                <div class="team-row-top">
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0s;">
-                        <img src="images/team-member-1.jpg" alt="Максим Вершинин">
-                        <div class="member-name">Максим Вершинин</div>
-                        <div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px;">
-                            <span class="badge badge-lead">TeamLead</span>
-                            <span class="badge badge-full">FullStack</span>
-                        </div>
-                    </div>
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.1s;">
-                        <img src="images/team-member-2.jpg" alt="Матвей Жихарев">
-                        <div class="member-name">Матвей Жихарев</div>
-                        <div style="margin-top:4px;"><span class="badge badge-full">FullStack</span></div>
-                    </div>
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.2s;">
-                        <img src="images/team-member-3.jpg" alt="Артём Лепёшкин">
-                        <div class="member-name">Артём Лепёшкин</div>
-                        <div style="margin-top:4px;"><span class="badge badge-front">Frontend</span></div>
-                    </div>
-                </div>
-                <div class="team-row-bottom">
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.3s;">
-                        <img src="images/team-member-4.jpg" alt="Хабибулло Турсункулов">
-                        <div class="member-name">Хабибулло Турсункулов</div>
-                        <div style="margin-top:4px;"><span class="badge badge-full">FullStack</span></div>
-                    </div>
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.4s;">
-                        <img src="images/team-member-5.jpg" alt="Владислав Алиев">
-                        <div class="member-name">Владислав Алиев</div>
-                        <div style="margin-top:4px;"><span class="badge badge-back">Backend</span></div>
-                    </div>
-                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.5s;">
-                        <div class="team-portrait">
-                            <img src="images/team-member-alexander-pavlov.png" alt="Александр Павлов">
-                        </div>
-                        <div class="member-name">Александр Павлов</div>
-                        <div style="margin-top:4px;"><span class="badge badge-full">ML-разработчик</span></div>
-                    </div>
-                </div>
-            </div>
+            <ul class="team-list reveal-card">
+                <li>
+                    <img src="images/team-member-1.jpg" alt="">
+                    <h3>Максим Вершинин</h3>
+                    <p>Тимлид, Fullstack</p>
+                </li>
+                <li>
+                    <img src="images/team-member-2.jpg" alt="">
+                    <h3>Матвей Жихарев</h3>
+                    <p>Fullstack</p>
+                </li>
+                <li>
+                    <img src="images/team-member-3.jpg" alt="">
+                    <h3>Артём Лепёшкин</h3>
+                    <p>Frontend</p>
+                </li>
+                <li>
+                    <img src="images/team-member-4.jpg" alt="">
+                    <h3>Хабибулло Турсункулов</h3>
+                    <p>Fullstack</p>
+                </li>
+                <li>
+                    <img src="images/team-member-5.jpg" alt="">
+                    <h3>Владислав Алиев</h3>
+                    <p>Backend</p>
+                </li>
+            </ul>
         </div>
     </section>
 
-    <section class="slide history-slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-2" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6a3 3 0 0 1 3 3v11a5 5 0 0 0-4-2H3zm18 0h-6a3 3 0 0 0-3 3v11a5 5 0 0 1 4-2h5z" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M3 6h6a3 3 0 0 1 3 3v11a5 5 0 0 0-4-2H3zm18 0h-6a3 3 0 0 0-3 3v11a5 5 0 0 1 4-2h5z" stroke="url(#emblem-2)" stroke-width="1.65"/><path d="M3 6h6a3 3 0 0 1 3 3v11a5 5 0 0 0-4-2H3zm18 0h-6a3 3 0 0 0-3 3v11a5 5 0 0 1 4-2h5z" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content">
-  <h2 class="reveal-text">Что было во втором семестре</h2>
-  <div class="history-layout">
-    <div class="history-feature reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a4 4 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v13a4 4 0 0 1 3-2h6z"/></svg><h3>Первый запуск</h3><p>В конце апреля 2026 года открыли бета-версию. Ученики получили видеолекции, конспекты и тесты, а команда — админку для управления материалами.</p></div>
-    <div class="history-stack">
-      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><div><h3>Архитектура</h3><p>Перешли с Vue на React. Бэкенд на Spring Boot и PostgreSQL, развёртывание через Docker.</p></div></article>
-      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4"/></svg><div><h3>Вход и доступ</h3><p>Вход по почте и VK ID, сессии на JWT и разграничение доступа.</p></div></article>
-      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4zm12 5 5-3v10l-5-3"/></svg><div><h3>Видео и биллинг</h3><p>Подключили Kinescope для защищённого воспроизведения и ЮKassa для тестового сценария оплаты.</p></div></article>
-    </div>
-  </div>
-</div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-3" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" stroke="url(#emblem-3)" stroke-width="1.65"/><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Что изменилось в «БезВышке»</h2><p class="subtitle">17 мая — 15 декабря 2026</p><div class="updates-grid"><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM8 8h8m-8 4h5m-5 4h8"/></svg><h3>Учебный процесс</h3><p>Тарифы, прогресс, встречи и главы видео.</p></article><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 4h18m-12 0v10"/></svg><h3>Платформа</h3><p>Новый интерфейс, аналитика, чаты и роли.</p></article><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zm0 10h16v6H4zM7 7h1m-1 10h1"/></svg><h3>Инфраструктура</h3><p>Документы, аудит безопасности и отдельное хранилище.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-4" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M5 15l5-5 4 3 6-7m-4 0h4v4" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M4 19h16M5 15l5-5 4 3 6-7m-4 0h4v4" stroke="url(#emblem-4)" stroke-width="1.65"/><path d="M4 19h16M5 15l5-5 4 3 6-7m-4 0h4v4" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Обучение и доступ</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16l6-6 4 3 7-8m-4 0h4v4M3 21h18"/></svg><h3>Прогресс обучения</h3><p>Индикатор показывает пройденные блоки. «Продолжить» открывает начатый урок или первый доступный непросмотренный материал.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 5h18M7 15h4"/></svg><h3>Тарифы и переходы</h3><p>Бесплатные и платные тарифы открывают блоки своего уровня и ниже. Для повышения можно задать отдельную доплату.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm4 9h3m3 0h4M8 8v3l3-1.5z"/></svg><h3>Главы и субтитры</h3><p>Автор задаёт таймкоды глав, а платформа запрашивает у Kinescope автоматические русские субтитры.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-5" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4" stroke="url(#emblem-5)" stroke-width="1.65"/><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Роли на платформе</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-7 2v4"/></svg><h3>Администратор</h3><p>Материалы, тарифы, встречи, документы, интеграции, статистика и управление аккаунтами.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L20 7l-3-3L5 16zm11-14 3 3"/></svg><h3>Автор</h3><p>Материалы, тарифы, встречи и статистика. Может менять уровень доступа и назначать менторов. Email участников скрыт.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H4zm4 15 4-4 4 4m-7-9 2 2 4-4"/></svg><h3>Ментор</h3><p>Видит черновики и материалы всех уровней, добавляет слоты, ведёт встречи, загружает записи и модерирует комментарии.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-4 10 4-10 4zm5 2v6c3 3 7 3 10 0v-6m4-1v6"/></svg><h3>Ученик</h3><p>Проходит материалы своего уровня, записывается на встречи, пишет комментарии и общается в чатах.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-6" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H10l-6 4v-4H3zm5 5h8m-8 3h5" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M3 5h18v12H10l-6 4v-4H3zm5 5h8m-8 3h5" stroke="url(#emblem-6)" stroke-width="1.65"/><path d="M3 5h18v12H10l-6 4v-4H3zm5 5h8m-8 3h5" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Профиль и общение</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zm4 13c0-4 8-4 8 0m-1-6a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><h3>Аватарки</h3><p>Фото из VK ID обновляется при входе, пока пользователь не загрузит свой аватар.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H9l-5 4V5zm5 5h8m-8 3h6"/></svg><h3>Комментарии</h3><p>Обсуждения под видео и статьями поддерживают Markdown и ответы. Свои сообщения можно менять и удалять. Автор, ментор и администратор модерируют обсуждения.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l18-3-5 18-4-7-9-4zm9 8 9-11"/></svg><h3>Мессенджер</h3><p>Поиск, личные и групповые чаты, история, сообщения в реальном времени, звук и счётчик непрочитанных. В группе действия зависят от роли.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-7" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h13v12H3zm13 4 5-3v10l-5-3" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M3 6h13v12H3zm13 4 5-3v10l-5-3" stroke="url(#emblem-7)" stroke-width="1.65"/><path d="M3 6h13v12H3zm13 4 5-3v10l-5-3" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Учебные встречи</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zm4-3v6m8-6v6M4 11h16"/></svg><h3>Расписание</h3><p>Автор или администратор задаёт длительность, вместимость и время. Студенты бронируют индивидуальные и групповые слоты и могут отменить запись.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h11v12H5zm11 4 4-3v10l-4-3"/></svg><h3>Zoom и VK Звонки</h3><p>Zoom SDK открывал звонок внутри платформы и автоматически передавал запись в Kinescope. Сменили провайдера из-за требований к трансграничной передаче данных. Прототип VK не вошёл в основную ветку: OAuth не заработал.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v12H3zm5 16h8m-4-4v4m-2-13 5 3-5 3z"/></svg><h3>Яндекс Телемост</h3><p>Администратор подключает Яндекс 360 для бизнеса через OAuth. Для каждого слота создаётся встреча с комнатой ожидания. Ученик получает ссылку после проверки брони и согласия. Ведущий загружает MP4 в Kinescope для записавшихся.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-8" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zm0 5h18m-13 7v-3m4 3v-5m4 5v-2" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M3 4h18v16H3zm0 5h18m-13 7v-3m4 3v-5m4 5v-2" stroke="url(#emblem-8)" stroke-width="1.65"/><path d="M3 4h18v16H3zm0 5h18m-13 7v-3m4 3v-5m4 5v-2" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Дизайн и аналитика</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zm0 5h18m-14 4h4m2 0h4m-10 3h10"/></svg><h3>Новый интерфейс</h3><p>Обновили лендинг, учебные экраны, профиль и админку. Основные экраны используют собственные компоненты, мессенджер частично использует Ant Design.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4zm4 14v-3m4 3V9m4 8v-5"/></svg><h3>Отчёты</h3><p>Автор и администратор видят динамику оплат, пользователей и тарифов за выбранный период.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v6H3zm11 3h7m-3.5-3.5v7"/></svg><h3>Мультикурс</h3><p>Реализовали поддержку нескольких курсов. Проверку с реальными пользователями отложили до появления новых учебных материалов.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-9" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zm0 0c0 4 16 4 16 0m-16 6c0 4 16 4 16 0" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zm0 0c0 4 16 4 16 0m-16 6c0 4 16 4 16 0" stroke="url(#emblem-9)" stroke-width="1.65"/><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zm0 0c0 4 16 4 16 0m-16 6c0 4 16 4 16 0" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Документы и инфраструктура</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5zm10 0v5h4m-10 7 2 2 4-4"/></svg><h3>Документы и согласия</h3><p>Публикуем документы через админку и фиксируем принятую редакцию при регистрации и входе в Телемост. Заявки «Хочу свою платформу» сохраняются с отдельным согласием и пересылаются на почту.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12v7M4 4v16h8m-4-11h4m-4 4h2m10 3a4 4 0 1 1-8 0 4 4 0 1 1 8 0zm-1 3 3 3"/></svg><h3>Независимый аудит</h3><p>Провели проверку безопасности и устранили выявленные проблемы. Подготовили документы по 152-ФЗ и направили необходимые уведомления в Роскомнадзор.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zm0 0c0 4 16 4 16 0m-16 6c0 4 16 4 16 0"/></svg><h3>Файлы в S3</h3><p>Вынесли хранилище из контейнера приложения. Большинство вложений загружается напрямую по временным подписанным ссылкам. Такие ссылки используются и для выдачи фото.</p></article></div></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-10" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 4h18m-10 0v10" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M3 5h18v14H3zm0 4h18m-10 0v10" stroke="url(#emblem-10)" stroke-width="1.65"/><path d="M3 5h18v14H3zm0 4h18m-10 0v10" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Новый интерфейс платформы</h2><div class="updates-grid demo-gallery"><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-landing.jpg" alt="Главная страница платформы"><span>Главная страница платформы</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-course.jpg" alt="Материалы и прогресс курса"><span>Материалы и прогресс курса</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-profile.jpg" alt="Профиль ученика"><span>Профиль ученика</span></button></div><p class="demo-caption">Демонстрационная версия · тестовые данные</p></div></section>
-    <section class="slide"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-11" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zm4-3v5m8-5v5M4 11h16m-11 4h6" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M4 6h16v14H4zm4-3v5m8-5v5M4 11h16m-11 4h6" stroke="url(#emblem-11)" stroke-width="1.65"/><path d="M4 6h16v14H4zm4-3v5m8-5v5M4 11h16m-11 4h6" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg><div class="slide-content"><h2 class="reveal-text">Встречи, чаты и аналитика</h2><div class="updates-grid demo-gallery"><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-meeting.jpg" alt="Запись на учебную встречу"><span>Запись на учебную встречу</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-chats.jpg" alt="Встроенный мессенджер"><span>Встроенный мессенджер</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-analytics.jpg" alt="Аналитика курса"><span>Аналитика курса</span></button></div><p class="demo-caption">Демонстрационная версия · тестовые данные</p></div></section>
-    <!-- СЛАЙД 14: СПАСИБО + QR -->
-    <section class="slide slide-footer"><svg class="slide-emblem" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="emblem-12" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#e2caff"/><stop offset=".34" stop-color="#9d76ff"/><stop offset=".62" stop-color="#503eae"/><stop offset=".83" stop-color="#7d80ff"/><stop offset="1" stop-color="#30215e"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round"><path d="M4 13l3-2 3 1 2-3 2 3 3-1 3 2-2 6H6zm4-6 1-3m6 3 1-3m4 5 2-2" transform="translate(.34 .54)" stroke="#24184e" stroke-width="1.75"/><path d="M4 13l3-2 3 1 2-3 2 3 3-1 3 2-2 6H6zm4-6 1-3m6 3 1-3m4 5 2-2" stroke="url(#emblem-12)" stroke-width="1.65"/><path d="M4 13l3-2 3 1 2-3 2 3 3-1 3 2-2 6H6zm4-6 1-3m6 3 1-3m4 5 2-2" transform="translate(-.12 -.17)" stroke="#efe4ff" stroke-opacity=".52" stroke-width=".28"/></g></svg>
+    <section class="slide slide-history">
         <div class="slide-content">
-            <h1 class="reveal-text fade-in-scale">Спасибо за внимание!</h1>
-            <div class="contacts reveal-pop" style="transition-delay: 0.2s;">
-                <div class="qr-box bounce-in">
-                    <img src="images/qr-code.png" alt="QR Code — прод платформы">
+            <h2 class="reveal-text">Второй семестр</h2>
+            <div class="history-layout reveal-card">
+                <div class="history-launch">
+                    <p class="eyebrow">Апрель 2026</p>
+                    <h3>Бета-запуск</h3>
+                    <p>Видеолекции, конспекты и тесты. Админка для управления материалами.</p>
                 </div>
-                <p style="margin-top: 15px; font-size: 1.3rem;">Сканируй — попади на платформу</p>
+                <div class="detail-list">
+                    <article><h3>Стек</h3><p>React, Spring Boot, PostgreSQL и Docker.</p></article>
+                    <article><h3>Вход</h3><p>По почте и через VK ID.</p></article>
+                    <article><h3>Интеграции</h3><p>Видео в Kinescope и тестовая оплата через ЮKassa.</p></article>
+                </div>
             </div>
-            <p class="reveal-text" style="transition-delay: 0.5s; margin-top: 20px; color: var(--text-gray); font-size: 0.95rem;">
-                Вопросы? Команда БезВышки
-            </p>
         </div>
     </section>
 
+    <section class="slide slide-updates">
+        <div class="slide-content updates-intro">
+            <p class="eyebrow reveal-text">22 июня – 12 декабря 2026</p>
+            <h2 class="reveal-text">Что нового<br>в&nbsp;«БезВышке»</h2>
+            <ul class="update-topics reveal-card">
+                <li>Обучение</li>
+                <li>Общение</li>
+                <li>Инфраструктура</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="slide slide-learning">
+        <div class="slide-content">
+            <h2 class="reveal-text">Обучение и доступ</h2>
+            <div class="learning-layout reveal-card">
+                <p class="learning-progress">Отображается прогресс прохождения курса</p>
+                <div class="detail-list">
+                    <article><h3>Тарифы</h3><p>Появились тарифы с разным уровнем доступа.</p></article>
+                    <article><h3>Главы и субтитры</h3><p>Автор добавляет главы, а Kinescope генерирует русские субтитры.</p></article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-roles">
+        <div class="slide-content">
+            <h2 class="reveal-text">Роли на платформе</h2>
+            <dl class="roles-grid reveal-card">
+                <div><dt>Администратор</dt><dd>Управляет платформой и аккаунтами.</dd></div>
+                <div><dt>Автор</dt><dd>Управляет курсом и назначает менторов.</dd></div>
+                <div><dt>Ментор</dt><dd>Ведёт встречи и модерирует комментарии.</dd></div>
+                <div><dt>Ученик</dt><dd>Проходит курс и записывается на встречи.</dd></div>
+            </dl>
+        </div>
+    </section>
+
+    <section class="slide slide-social">
+        <div class="slide-content">
+            <h2 class="reveal-text">Профиль и общение</h2>
+            <div class="social-layout reveal-card">
+                <article class="messenger-feature">
+                    <h3>Мессенджер</h3>
+                    <p>Личные и групповые чаты с уведомлениями о новых сообщениях.</p>
+                </article>
+                <div class="detail-list">
+                    <article><h3>Аватарки</h3><p>Можно загрузить своё фото или взять его из VK ID.</p></article>
+                    <article><h3>Комментарии</h3><p>Обсуждения под видео и статьями с ответами и Markdown.</p></article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-meetings">
+        <div class="slide-content">
+            <h2 class="reveal-text">Учебные встречи</h2>
+            <ol class="meeting-timeline reveal-card">
+                <li>
+                    <h3>Zoom</h3>
+                    <p>Встроили звонки прямо в платформу.</p>
+                </li>
+                <li>
+                    <h3>VK Звонки</h3>
+                    <p>Остановились на прототипе из-за сложностей с OAuth.</p>
+                </li>
+                <li>
+                    <h3>Яндекс Телемост</h3>
+                    <p>Подключение через OAuth. Платформа создаёт встречу для каждого слота.</p>
+                </li>
+            </ol>
+            <p class="meeting-recording reveal-text">Ведущий загружает <strong>MP4-запись</strong> каждой встречи на платформу.</p>
+        </div>
+    </section>
+
+    <section class="slide slide-design">
+        <div class="slide-content">
+            <h2 class="reveal-text">Дизайн и аналитика</h2>
+            <p class="design-lead reveal-text">На основных экранах перешли с&nbsp;<strong>Ant&nbsp;Design</strong> на свои компоненты.</p>
+            <div class="design-details reveal-card">
+                <article><h3>Аналитика</h3><p>Отчёты по оплатам, пользователям и тарифам.</p></article>
+                <article><h3>Мультикурс</h3><p>Поддержка нескольких курсов на одной платформе.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-infrastructure">
+        <div class="slide-content">
+            <h2 class="reveal-text">Документы и инфраструктура</h2>
+            <div class="infrastructure-layout reveal-card">
+                <article><h3>152-ФЗ</h3><p>Подготовили документы и фиксируем согласия пользователей.</p></article>
+                <article><h3>Аудит</h3><p>Устранили проблемы, которые выявил независимый аудит безопасности.</p></article>
+                <article><h3>S3</h3><p>Перенесли файлы в отдельное S3-совместимое хранилище.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-demo">
+        <div class="slide-content">
+            <div class="demo-heading reveal-text">
+                <h2>Интерфейс платформы</h2>
+                <p>Демо с тестовыми данными</p>
+            </div>
+            <div class="demo-gallery reveal-card">
+                <button class="screenshot-compact featured-shot" type="button">
+                    <img src="images/update-landing.jpg" alt="">
+                    <span>Главная страница</span>
+                </button>
+                <button class="screenshot-compact" type="button">
+                    <img src="images/update-course.jpg" alt="">
+                    <span>Страница курса</span>
+                </button>
+                <button class="screenshot-compact" type="button">
+                    <img src="images/update-profile.jpg" alt="">
+                    <span>Профиль ученика</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-demo slide-demo-tools">
+        <div class="slide-content">
+            <div class="demo-heading reveal-text">
+                <h2>Встречи, чаты и аналитика</h2>
+                <p>Демо с тестовыми данными</p>
+            </div>
+            <div class="demo-gallery reveal-card">
+                <button class="screenshot-compact featured-shot" type="button">
+                    <img src="images/update-analytics.jpg" alt="">
+                    <span>Аналитика курса</span>
+                </button>
+                <button class="screenshot-compact" type="button">
+                    <img src="images/update-meeting.jpg" alt="">
+                    <span>Запись на встречу</span>
+                </button>
+                <button class="screenshot-compact" type="button">
+                    <img src="images/update-chats.jpg" alt="">
+                    <span>Мессенджер</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-footer">
+        <div class="slide-content closing-layout">
+            <div class="reveal-text">
+                <h2>Спасибо за внимание!</h2>
+                <p>Команда «БезВышки»</p>
+            </div>
+            <a class="qr-link reveal-pop" href="https://bezvyshki.ru" aria-label="Открыть платформу БезВышки">
+                <img src="images/qr-code.png" alt="QR-код платформы bezvyshki.ru">
+            </a>
+        </div>
+    </section>
 </main>
 
 <script src="js/slides.js"></script>
