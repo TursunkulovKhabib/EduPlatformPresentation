@@ -42,7 +42,7 @@ class SlidesPresentation {
     transition(previousIndex) {
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const pair = Math.min(previousIndex, this.currentIndex);
-        const effect = reduceMotion ? null : { 2: 'focus', 9: 'iris', 11: 'finale' }[pair];
+        const effect = reduceMotion ? null : this.slides[pair + 1].dataset.transition;
         const duration = { focus: 980, iris: 1250, finale: 1480 }[effect] ?? 1000;
         const incoming = this.slides[this.currentIndex];
         const outgoing = this.slides[previousIndex];
