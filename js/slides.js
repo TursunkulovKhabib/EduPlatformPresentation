@@ -27,25 +27,47 @@ class SlidesPresentation {
 
     nextSlide() {
         if (this.currentIndex < this.slides.length - 1) {
-            this.currentIndex++;
-            this.transition();
+            const previousIndex = this.currentIndex++;
+            this.transition(previousIndex);
         }
     }
 
     prevSlide() {
         if (this.currentIndex > 0) {
-            this.currentIndex--;
-            this.transition();
+            const previousIndex = this.currentIndex--;
+            this.transition(previousIndex);
         }
     }
 
-    transition() {
+    transition(previousIndex) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const pair = Math.min(previousIndex, this.currentIndex);
+        const effect = reduceMotion ? null : { 2: 'focus', 9: 'iris', 11: 'finale' }[pair];
+        const duration = { focus: 980, iris: 1250, finale: 1480 }[effect] ?? 1000;
+        const incoming = this.slides[this.currentIndex];
+        const outgoing = this.slides[previousIndex];
+
         this.isAnimating = true;
+        if (effect) {
+            const direction = this.currentIndex > previousIndex ? 1 : -1;
+            incoming.style.setProperty('--focus-step', direction);
+            outgoing.style.setProperty('--focus-step', direction);
+            incoming.dataset.slideEffect = effect;
+            outgoing.dataset.slideEffect = effect;
+            incoming.style.setProperty('--slide-duration', duration + 'ms');
+            outgoing.style.setProperty('--slide-duration', duration + 'ms');
+            incoming.classList.add('slide-focus-in');
+            outgoing.classList.add('slide-focus-out');
+        }
         this.showSlide(this.currentIndex);
 
         setTimeout(() => {
+            incoming.classList.remove('slide-focus-in');
+            outgoing.classList.remove('slide-focus-out');
+            delete incoming.dataset.slideEffect;
+            delete outgoing.dataset.slideEffect;
             this.isAnimating = false;
-        }, 1000);
+        }, reduceMotion ? 0 : duration);
     }
 
     showSlide(index) {

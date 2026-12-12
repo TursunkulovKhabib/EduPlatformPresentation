@@ -1086,3 +1086,90 @@ p {
   font-weight: bold;
   padding-left: 16px;
 }
+/* Focus transition between the retrospective and the current semester. */
+.slide.slide-focus-in, .slide.slide-focus-out {
+    position: absolute;
+    transition: none;
+    visibility: visible;
+}
+.slide.slide-focus-in {
+    z-index: 2;
+    animation: slide-focus-in 680ms cubic-bezier(.2,.7,.25,1) both;
+}
+.slide.slide-focus-out {
+    z-index: 1;
+    pointer-events: none;
+    animation: slide-focus-out 480ms cubic-bezier(.4,0,.7,1) both;
+}
+.slide-focus-in::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 48%, #956dff38, transparent 66%);
+    animation: slide-focus-light 680ms ease-out both;
+}
+@keyframes slide-focus-in {
+    from { opacity: 0; transform: translateY(calc(var(--focus-step) * 18px)) scale(.985); }
+    42% { opacity: .92; }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes slide-focus-out {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(calc(var(--focus-step) * -12px)) scale(1.015); }
+}
+@keyframes slide-focus-light {
+    0%, 100% { opacity: 0; }
+    36% { opacity: .8; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .slide { transition: none; }
+    .slide-focus-in, .slide-focus-out, .slide-focus-in::after { animation: none !important; }
+}
+
+/* Course presentation transitions. */
+.slide.slide-focus-in { animation-duration: var(--slide-duration, 980ms); }
+.slide.slide-focus-out { animation-duration: calc(var(--slide-duration, 980ms) * .72); }
+.slide-focus-in::after { animation-duration: var(--slide-duration, 980ms); }
+
+.slide-focus-in[data-slide-effect="iris"] { animation-name: deck-iris-in; }
+.slide-focus-out[data-slide-effect="iris"] { animation-name: deck-iris-out; }
+.slide-focus-in[data-slide-effect="iris"]::after {
+    background: radial-gradient(ellipse at 50% 53%, #9a79ff22, transparent 55%);
+}
+@keyframes deck-iris-in {
+    0% { opacity: 0; clip-path: ellipse(8% 9% at 50% 53%); transform: scale(1.022); }
+    23% { opacity: .78; }
+    76% { clip-path: ellipse(80% 83% at 50% 53%); }
+    100% { opacity: 1; clip-path: ellipse(90% 95% at 50% 53%); transform: scale(1); }
+}
+@keyframes deck-iris-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(.977); }
+}
+
+.slide-focus-in[data-slide-effect="finale"] { animation-name: deck-finale-in; }
+.slide-focus-out[data-slide-effect="finale"] { animation-name: deck-finale-out; }
+.slide-focus-in[data-slide-effect="finale"]::after {
+    inset: -35%;
+    background: radial-gradient(ellipse closest-side, #c2a0ff45, #8653f51e 45%, transparent 86%);
+    mix-blend-mode: screen;
+    animation: deck-finale-glow var(--slide-duration, 1480ms) cubic-bezier(.2,.65,.3,1) both;
+}
+@keyframes deck-finale-in {
+    0% { opacity: 0; transform: perspective(1100px) translateY(calc(var(--focus-step) * 34px)) rotateX(calc(var(--focus-step) * -7deg)) scale(.97); }
+    52% { opacity: 1; }
+    100% { opacity: 1; transform: perspective(1100px) translateY(0) rotateX(0) scale(1); }
+}
+@keyframes deck-finale-out {
+    from { opacity: 1; transform: perspective(1100px) scale(1); }
+    to { opacity: 0; transform: perspective(1100px) translateY(calc(var(--focus-step) * -25px)) rotateX(calc(var(--focus-step) * 6deg)) scale(1.03); }
+}
+@keyframes deck-finale-glow {
+    0% { opacity: 0; transform: translate(-35%, 25%) rotate(-20deg); }
+    45% { opacity: .85; }
+    100% { opacity: 0; transform: translate(35%, -25%) rotate(15deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .slide.slide-focus-in, .slide.slide-focus-out, .slide-focus-in::after { animation: none !important; }
+}
