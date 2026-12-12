@@ -324,6 +324,27 @@
         .updates-shot:focus-visible { outline: 2px solid var(--accent); }
         .demo-caption { margin-top: 18px; }
         @media (max-width: 768px) { .slide-content:has(.updates-grid) { overflow-y: auto; justify-content: flex-start; } .updates-grid { grid-template-columns: 1fr; } }
+    
+    .deck-icon { color: #bba0ff; width: 30px; height: 30px; flex: none; vertical-align: middle; }
+    .updates-card > .deck-icon, .future-card > .deck-icon { margin-bottom: 12px; }
+    .updates-card { background: linear-gradient(150deg, rgba(162,117,255,.13), rgba(162,117,255,.025)); border-color: rgba(187,160,255,.22); }
+    .history-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; width: 100%; }
+    .history-feature { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(20px,4vw,48px); border: 1px solid #7350b8; border-radius: 22px; background: radial-gradient(ellipse at top left,#432979,#211638 80%); }
+    .history-feature .deck-icon { width: 52px; height: 52px; }
+    .history-feature h3 { font-size: clamp(1.55rem, 3vw, 2.7rem); margin: 0; }
+    .history-feature p { color: #dfd3f4; }
+    .history-stack { display: grid; gap: 12px; }
+    .history-stack article { display: flex; gap: 14px; align-items: flex-start; }
+    .history-stack article .deck-icon { margin: 0; }
+    @media (max-width: 768px) { .history-layout { grid-template-columns: 1fr; } .history-slide .slide-content { overflow-y: auto; justify-content: flex-start; } }
+    
+        .team-row-bottom { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+        .team-portrait { position: relative; width: 100px; height: 100px; margin: 0 auto .8rem; overflow: hidden; border: 3px solid var(--accent); border-radius: 50%; }
+        .team-member-new .team-portrait img { position: absolute; width: 240%; max-width: none; height: auto; left: -81%; top: -1%; border: 0; border-radius: 0; margin: 0; }
+        @media (max-width: 900px) {
+            .team-row-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .slide-content:has(.team-row-bottom) { overflow-y: auto; justify-content: flex-start; }
+        }
     </style>
 </head>
 <body>
@@ -349,7 +370,7 @@
             <h1 class="reveal-text stagger-text">HSSE<br><span class="gradient-text">EDUCATION</span><br>PLATFORM</h1>
             <p class="subtitle reveal-text" style="transition-delay: 0.2s;">Образовательная платформа нового поколения</p>
             <div class="team-intro reveal-text" style="transition-delay: 0.4s;">
-                <p><strong>2 СЕМЕСТР — ОБНОВЛЁННАЯ ВЕРСИЯ</strong></p>
+                <p><strong>3 СЕМЕСТР ПРОЕКТА</strong></p>
                 <p>Полный рефакторинг · Новые технологии · Бета-запуск</p>
             </div>
         </div>
@@ -391,387 +412,38 @@
                         <div class="member-name">Владислав Алиев</div>
                         <div style="margin-top:4px;"><span class="badge badge-back">Backend</span></div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Что изменилось в «БезВышке»</h2><p class="subtitle">22 июня — 12 декабря 2026</p><div class="updates-grid"><article class="updates-card"><h3>Учебный процесс</h3><p>Тарифы, прогресс, встречи и главы видео.</p></article><article class="updates-card"><h3>Платформа</h3><p>Новый интерфейс, аналитика, чаты и роли.</p></article><article class="updates-card"><h3>Инфраструктура</h3><p>Документы, аудит безопасности и отдельное хранилище.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Обучение и доступ</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Прогресс обучения</h3><p>Индикатор показывает пройденные блоки. «Продолжить» открывает начатый урок или первый доступный непросмотренный материал.</p></article><article class="updates-card reveal-card"><h3>Тарифы и переходы</h3><p>Бесплатные и платные тарифы открывают блоки своего уровня и ниже. Для повышения можно задать отдельную доплату.</p></article><article class="updates-card reveal-card"><h3>Главы и субтитры</h3><p>Автор задаёт таймкоды глав, а платформа запрашивает у Kinescope автоматические русские субтитры.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Роли на платформе</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Администратор</h3><p>Материалы, тарифы, встречи, документы, интеграции, статистика и управление аккаунтами.</p></article><article class="updates-card reveal-card"><h3>Автор</h3><p>Материалы, тарифы, встречи и статистика. Может менять уровень доступа и назначать менторов. Email участников скрыт.</p></article><article class="updates-card reveal-card"><h3>Ментор</h3><p>Видит черновики и материалы всех уровней, добавляет слоты, ведёт встречи, загружает записи и модерирует комментарии.</p></article><article class="updates-card reveal-card"><h3>Ученик</h3><p>Проходит материалы своего уровня, записывается на встречи, пишет комментарии и общается в чатах.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Профиль и общение</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Аватарки</h3><p>Фото из VK ID обновляется при входе, пока пользователь не загрузит свой аватар.</p></article><article class="updates-card reveal-card"><h3>Комментарии</h3><p>Обсуждения под видео и статьями поддерживают Markdown и ответы. Свои сообщения можно менять и удалять. Автор, ментор и администратор модерируют обсуждения.</p></article><article class="updates-card reveal-card"><h3>Мессенджер</h3><p>Поиск, личные и групповые чаты, история, сообщения в реальном времени, звук и счётчик непрочитанных. В группе действия зависят от роли.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Учебные встречи</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Расписание</h3><p>Автор или администратор задаёт длительность, вместимость и время. Студенты бронируют индивидуальные и групповые слоты и могут отменить запись.</p></article><article class="updates-card reveal-card"><h3>Zoom и VK Звонки</h3><p>Zoom SDK открывал звонок внутри платформы и автоматически передавал запись в Kinescope. Сменили провайдера из-за требований к трансграничной передаче данных. Прототип VK не вошёл в основную ветку: OAuth не заработал.</p></article><article class="updates-card reveal-card"><h3>Яндекс Телемост</h3><p>Администратор подключает Яндекс 360 для бизнеса через OAuth. Для каждого слота создаётся встреча с комнатой ожидания. Ученик получает ссылку после проверки брони и согласия. Ведущий загружает MP4 в Kinescope для записавшихся.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Дизайн и аналитика</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Новый интерфейс</h3><p>Обновили лендинг, учебные экраны, профиль и админку. Основные экраны используют собственные компоненты, мессенджер частично использует Ant Design.</p></article><article class="updates-card reveal-card"><h3>Отчёты</h3><p>Автор и администратор видят динамику оплат, пользователей и тарифов за выбранный период.</p></article></div></div></section>
-    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Документы и инфраструктура</h2><div class="updates-grid"><article class="updates-card reveal-card"><h3>Документы и согласия</h3><p>Публикуем документы через админку и фиксируем принятую редакцию при регистрации и входе в Телемост. Заявки «Хочу свою платформу» сохраняются с отдельным согласием и пересылаются на почту.</p></article><article class="updates-card reveal-card"><h3>Независимый аудит</h3><p>Провели проверку безопасности и устранили выявленные проблемы. Подготовили документы по 152-ФЗ и направили необходимые уведомления в Роскомнадзор.</p></article><article class="updates-card reveal-card"><h3>Файлы в S3</h3><p>Вынесли хранилище из контейнера приложения. Большинство вложений загружается напрямую по временным подписанным ссылкам. Такие ссылки используются и для выдачи фото.</p></article></div></div></section>
-    <!-- СЛАЙД 4: ВОЗМОЖНОСТИ ПЛАТФОРМЫ -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Возможности платформы</h2>
-            <div class="features-platform-grid">
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.0s;">
-                    <span class="emoji">📚</span>
-                    <h3>Конспекты</h3>
-                    <p>Структурированные текстовые материалы с поддержкой Markdown, изображений и файлов.</p>
-                </div>
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.1s;">
-                    <span class="emoji">🎥</span>
-                    <h3>Видеолекции</h3>
-                    <p>Защищённый стриминг через Kinescope с DRM. Никаких прямых ссылок на скачивание.</p>
-                </div>
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.2s;">
-                    <span class="emoji">✅</span>
-                    <h3>Тесты</h3>
-                    <p>Проверка знаний с вопросами и вариантами ответов. Автоматическая проверка результатов.</p>
-                </div>
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.3s;">
-                    <span class="emoji">📊</span>
-                    <h3>Прогресс обучения</h3>
-                    <p>Трекинг прохождения блоков. Студент видит что пройдено, что осталось.</p>
-                </div>
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.4s;">
-                    <span class="emoji">🔐</span>
-                    <h3>Доступ по оплате</h3>
-                    <p>Биллинг через ЮКасса. Контент открывается только после оплаты курса.</p>
-                </div>
-                <div class="platform-card reveal-card card-scale-animation" style="transition-delay: 0.5s;">
-                    <span class="emoji">🛠️</span>
-                    <h3>Админ-панель</h3>
-                    <p>Полное управление контентом: блоки, статьи, тесты, видео, пользователи.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 5: СТЕК ТЕХНОЛОГИЙ -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Стек технологий</h2>
-            <div class="tech-grid-compact">
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.0s;">
-                    <img src="images/logo-java.png" alt="Java">
-                    <div class="tech-label">Java 17</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.1s;">
-                    <img src="images/logo-spring.png" alt="Spring">
-                    <div class="tech-label">Spring Boot</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.2s;">
-                    <img src="images/logo-postgresql.png" alt="PostgreSQL">
-                    <div class="tech-label">PostgreSQL</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.3s;">
-                    <img src="images/logo-minio.png" alt="MinIO">
-                    <div class="tech-label">MinIO</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.4s;">
-                    <img src="images/logo-js.png" alt="React">
-                    <div class="tech-label">React</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.5s;">
-                    <img src="images/logo-docker.png" alt="Docker">
-                    <div class="tech-label">Docker</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.6s;">
-                    <img src="images/logo-swagger.png" alt="Swagger">
-                    <div class="tech-label">OpenAPI</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.7s;">
-                    <img src="images/logo-maven.png" alt="Maven">
-                    <div class="tech-label">Maven</div>
-                </div>
-                <div class="tech-item-compact reveal-pop tech-flip-animation shimmer-effect" style="transition-delay: 0.8s;">
-                    <img src="images/logo-postman.png" alt="Postman">
-                    <div class="tech-label">Postman</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 6: АРХИТЕКТУРА БЭКЕНДА -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Архитектура бэкенда</h2>
-            <div class="arch-grid">
-                <div class="arch-card reveal-card" style="transition-delay: 0.0s;">
-                    <div class="arch-icon">☕</div>
-                    <div class="arch-name">Java + Spring Boot</div>
-                    <div class="arch-ver">17 + 3.5.6</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.1s;">
-                    <div class="arch-icon">🗄️</div>
-                    <div class="arch-name">PostgreSQL + Flyway</div>
-                    <div class="arch-ver">миграции схемы</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.2s;">
-                    <div class="arch-icon">📦</div>
-                    <div class="arch-name">MinIO</div>
-                    <div class="arch-ver">S3-хранилище файлов</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.3s;">
-                    <div class="arch-icon">📈</div>
-                    <div class="arch-name">Prometheus + OTEL</div>
-                    <div class="arch-ver">метрики и трейсинг</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.4s;">
-                    <div class="arch-icon">🏗️</div>
-                    <div class="arch-name">Слои: Controller</div>
-                    <div class="arch-ver">REST API + OpenAPI</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.5s;">
-                    <div class="arch-icon">⚙️</div>
-                    <div class="arch-name">Service Layer</div>
-                    <div class="arch-ver">бизнес-логика</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.6s;">
-                    <div class="arch-icon">🔗</div>
-                    <div class="arch-name">Repository (JPA)</div>
-                    <div class="arch-ver">доступ к данным</div>
-                </div>
-                <div class="arch-card reveal-card" style="transition-delay: 0.7s;">
-                    <div class="arch-icon">🧪</div>
-                    <div class="arch-name">Testcontainers</div>
-                    <div class="arch-ver">интеграц. тесты</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 7: АУТЕНТИФИКАЦИЯ -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Аутентификация</h2>
-            <div class="auth-flow reveal-card" style="transition-delay: 0.1s;">
-                <div class="auth-step">Регистрация</div>
-                <div class="auth-arrow">→</div>
-                <div class="auth-step">Email токен</div>
-                <div class="auth-arrow">→</div>
-                <div class="auth-step">Подтверждение</div>
-                <div class="auth-arrow">→</div>
-                <div class="auth-step">JWT выдан</div>
-                <div class="auth-arrow">→</div>
-                <div class="auth-step">Доступ</div>
-            </div>
-            <div class="auth-methods-grid">
-                <div class="auth-method reveal-card" style="transition-delay: 0.2s;">
-                    <div class="am-icon">🔑</div>
-                    <div class="am-title">JWT + Spring Security</div>
-                    <p>Токены доступа с ограниченным сроком жизни. OAuth2 Resource Server.</p>
-                </div>
-                <div class="auth-method reveal-card" style="transition-delay: 0.3s;">
-                    <div class="am-icon">📧</div>
-                    <div class="am-title">Email-подтверждение</div>
-                    <p>Новая функция 2 семестра. Токен подтверждения отправляется на почту.</p>
-                </div>
-                <div class="auth-method reveal-card" style="transition-delay: 0.4s;">
-                    <div class="am-icon">💙</div>
-                    <div class="am-title">VK OAuth</div>
-                    <p>Вход через аккаунт ВКонтакте. Поддержка VkAuthState и безопасный колбэк.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 8: KINESCOPE -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Видеохостинг: Kinescope</h2>
-            <div class="kinescope-layout">
-                <div class="kinescope-features reveal-card" style="transition-delay: 0.1s;">
-                    <div class="kinescope-badge">
-                        🎬 Внешний сервис
-                    </div>
-                    <div class="k-row">
-                        <div class="k-icon">🛡️</div>
-                        <div class="k-text">
-                            <div class="k-text-title">DRM-защита</div>
-                            <p>Widevine/FairPlay шифрование. Видео нельзя скачать или перехватить.</p>
+                    <div class="team-member-new reveal-card team-stagger-animation" style="transition-delay: 0.5s;">
+                        <div class="team-portrait">
+                            <img src="images/team-member-alexander-pavlov.png" alt="Александр Павлов">
                         </div>
-                    </div>
-                    <div class="k-row">
-                        <div class="k-icon">⚡</div>
-                        <div class="k-text">
-                            <div class="k-text-title">CDN + адаптивное качество</div>
-                            <p>Автоматически подстраивает качество под скорость интернета пользователя.</p>
-                        </div>
-                    </div>
-                    <div class="k-row">
-                        <div class="k-icon">🔗</div>
-                        <div class="k-text">
-                            <div class="k-text-title">Webhook-интеграция</div>
-                            <p>Уведомления о статусах видео. Контроллеры KinescopeDrm и KinescopeWebhook.</p>
-                        </div>
-                    </div>
-                    <div class="k-row">
-                        <div class="k-icon">💾</div>
-                        <div class="k-text">
-                            <div class="k-text-title">Нет нагрузки на наш сервер</div>
-                            <p>Стриминг идёт напрямую через CDN Kinescope, не через наш бэкенд.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="vs-box reveal-card" style="transition-delay: 0.3s;">
-                    <h4>Почему отказались от своего стриминга</h4>
-                    <div class="vs-row">
-                        <span class="vs-old">Свой streaming-сервер</span>
-                        <span class="vs-arrow">→</span>
-                        <span class="vs-new">Kinescope CDN</span>
-                    </div>
-                    <div class="vs-row">
-                        <span class="vs-old">Нет DRM</span>
-                        <span class="vs-arrow">→</span>
-                        <span class="vs-new">Widevine DRM</span>
-                    </div>
-                    <div class="vs-row">
-                        <span class="vs-old">Нагрузка на нас</span>
-                        <span class="vs-arrow">→</span>
-                        <span class="vs-new">Offload в CDN</span>
-                    </div>
-                    <div class="vs-row">
-                        <span class="vs-old">Сложная инфра</span>
-                        <span class="vs-arrow">→</span>
-                        <span class="vs-new">API-интеграция</span>
-                    </div>
-                    <div class="vs-row">
-                        <span class="vs-old">Нет аналитики</span>
-                        <span class="vs-arrow">→</span>
-                        <span class="vs-new">Дашборд Kinescope</span>
+                        <div class="member-name">Александр Павлов</div>
+                        <div style="margin-top:4px;"><span class="badge badge-full">ML-разработчик</span></div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- СЛАЙД 9: ЮКАССА -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Биллинг: ЮКасса</h2>
-            <div class="yukassa-layout">
-                <div class="yukassa-card reveal-card" style="transition-delay: 0.1s;">
-                    <h3>Что реализовано</h3>
-                    <ul class="info-list">
-                        <li>Интеграция с API ЮКасса через Spring WebFlux WebClient</li>
-                        <li>Создание платежей и обработка webhook-уведомлений</li>
-                        <li>Сущность Payment в базе данных</li>
-                        <li>Доступ к курсу открывается после успешного платежа</li>
-                        <li>Работает в тестовом режиме ЮКасса — реальные деньги не списываются</li>
-                    </ul>
-                </div>
-                <div class="yukassa-card warning-card reveal-card" style="transition-delay: 0.2s;">
-                    <h3>⚠️ Почему нет реальных платежей</h3>
-                    <p style="margin-bottom: 1rem;">Для приёма реальных платежей в России необходима онлайн-касса (54-ФЗ). Это физическое устройство или облачный сервис, который фискализирует каждый платёж и отправляет чек в ФНС.</p>
-                    <ul class="info-list">
-                        <li>Стоимость подключения облачной кассы — от ~3000 ₽/мес</li>
-                        <li>Требуется договор с оператором фискальных данных (ОФД)</li>
-                        <li>Необходима регистрация ИП или ООО</li>
-                        <li>Планируем решить этот вопрос при коммерческом запуске</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 10: ФРОНТЕНД -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Фронтенд: переход на React</h2>
-            <div class="frontend-compare">
-                <div class="fe-card fe-old reveal-card" style="transition-delay: 0.1s;">
-                    <h3>Vue.js</h3>
-                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">1 семестр</p>
-                    <ul class="fe-list">
-                        <li>Options API</li>
-                        <li>Vuex state management</li>
-                        <li>Прежний дизайн</li>
-                        <li>Переписан с нуля</li>
-                    </ul>
-                </div>
-                <div class="fe-arrow reveal-card" style="transition-delay: 0.2s;">→</div>
-                <div class="fe-card fe-new reveal-card" style="transition-delay: 0.3s;">
-                    <h3>React</h3>
-                    <p style="font-size: 0.85rem; margin-top: 0.5rem; color: #22c55e;">2 семестр</p>
-                    <ul class="fe-list">
-                        <li>Functional components + Hooks</li>
-                        <li>Минималистичный современный дизайн</li>
-                        <li>Переписан вместе с бэком</li>
-                        <li>Летом — дизайнер и мультикурс UI</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="reveal-card" style="transition-delay:0.4s;margin-top:1rem;background:rgba(91,108,249,0.05);border:1px solid rgba(91,108,249,0.2);border-radius:12px;padding:1rem 1.5rem;text-align:center;max-width:700px;width:100%;">
-                <p style="font-size:0.9rem;">💡 Текущий дизайн — временный. <strong style="color:var(--accent);">Летом 2026</strong> планируем заказать полноценный макет у дизайнера для мультикурсовой платформы.</p>
-            </div>
-        </div>
-    </section>
-
+    <section class="slide history-slide"><div class="slide-content">
+  <h2 class="reveal-text">Что было во втором семестре</h2>
+  <div class="history-layout">
+    <div class="history-feature reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a4 4 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v13a4 4 0 0 1 3-2h6z"/></svg><h3>Первый запуск</h3><p>В конце апреля 2026 года открыли бета-версию. Ученики получили видеолекции, конспекты и тесты, а команда — админку для управления материалами.</p></div>
+    <div class="history-stack">
+      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6m-2-14-4 16"/></svg><div><h3>Архитектура</h3><p>Перешли с Vue на React. Бэкенд на Spring Boot и PostgreSQL, развёртывание через Docker.</p></div></article>
+      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4"/></svg><div><h3>Вход и доступ</h3><p>Вход по почте и VK ID, сессии на JWT и разграничение доступа.</p></div></article>
+      <article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4zm12 5 5-3v10l-5-3"/></svg><div><h3>Видео и биллинг</h3><p>Подключили Kinescope для защищённого воспроизведения и ЮKassa для тестового сценария оплаты.</p></div></article>
+    </div>
+  </div>
+</div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Что изменилось в «БезВышке»</h2><p class="subtitle">17 мая — 15 декабря 2026</p><div class="updates-grid"><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a4 4 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v13a4 4 0 0 1 3-2h6z"/></svg><h3>Учебный процесс</h3><p>Тарифы, прогресс, встречи и главы видео.</p></article><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><h3>Платформа</h3><p>Новый интерфейс, аналитика, чаты и роли.</p></article><article class="updates-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4"/></svg><h3>Инфраструктура</h3><p>Документы, аудит безопасности и отдельное хранилище.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Обучение и доступ</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15v-3m4 3V8m4 7V5"/></svg><h3>Прогресс обучения</h3><p>Индикатор показывает пройденные блоки. «Продолжить» открывает начатый урок или первый доступный непросмотренный материал.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zm0 5h18M7 15h4"/></svg><h3>Тарифы и переходы</h3><p>Бесплатные и платные тарифы открывают блоки своего уровня и ниже. Для повышения можно задать отдельную доплату.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4zm12 5 5-3v10l-5-3"/></svg><h3>Главы и субтитры</h3><p>Автор задаёт таймкоды глав, а платформа запрашивает у Kinescope автоматические русские субтитры.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Роли на платформе</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4"/></svg><h3>Администратор</h3><p>Материалы, тарифы, встречи, документы, интеграции, статистика и управление аккаунтами.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 13h6m-6 4h6"/></svg><h3>Автор</h3><p>Материалы, тарифы, встречи и статистика. Может менять уровень доступа и назначать менторов. Email участников скрыт.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 8v-2a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2m2-14a3 3 0 0 1 0 6m1 3a3 3 0 0 1 3 3v2"/></svg><h3>Ментор</h3><p>Видит черновики и материалы всех уровней, добавляет слоты, ведёт встречи, загружает записи и модерирует комментарии.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h7a2 2 0 0 1 2 2v13a4 4 0 0 0-3-2H3zm18 0h-7a2 2 0 0 0-2 2v13a4 4 0 0 1 3-2h6z"/></svg><h3>Ученик</h3><p>Проходит материалы своего уровня, записывается на встречи, пишет комментарии и общается в чатах.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Профиль и общение</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-5 8v-2a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v2m2-14a3 3 0 0 1 0 6m1 3a3 3 0 0 1 3 3v2"/></svg><h3>Аватарки</h3><p>Фото из VK ID обновляется при входе, пока пользователь не загрузит свой аватар.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4zM8 10h8m-8 3h5"/></svg><h3>Комментарии</h3><p>Обсуждения под видео и статьями поддерживают Markdown и ответы. Свои сообщения можно менять и удалять. Автор, ментор и администратор модерируют обсуждения.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v12H9l-5 4zM8 10h8m-8 3h5"/></svg><h3>Мессенджер</h3><p>Поиск, личные и групповые чаты, история, сообщения в реальном времени, звук и счётчик непрочитанных. В группе действия зависят от роли.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Учебные встречи</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zm4-3v6m8-6v6M4 11h16"/></svg><h3>Расписание</h3><p>Автор или администратор задаёт длительность, вместимость и время. Студенты бронируют индивидуальные и групповые слоты и могут отменить запись.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4zm12 5 5-3v10l-5-3"/></svg><h3>Zoom и VK Звонки</h3><p>Zoom SDK открывал звонок внутри платформы и автоматически передавал запись в Kinescope. Сменили провайдера из-за требований к трансграничной передаче данных. Прототип VK не вошёл в основную ветку: OAuth не заработал.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12v14H4zm12 5 5-3v10l-5-3"/></svg><h3>Яндекс Телемост</h3><p>Администратор подключает Яндекс 360 для бизнеса через OAuth. Для каждого слота создаётся встреча с комнатой ожидания. Ученик получает ссылку после проверки брони и согласия. Ведущий загружает MP4 в Kinescope для записавшихся.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Дизайн и аналитика</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><h3>Новый интерфейс</h3><p>Обновили лендинг, учебные экраны, профиль и админку. Основные экраны используют собственные компоненты, мессенджер частично использует Ant Design.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15v-3m4 3V8m4 7V5"/></svg><h3>Отчёты</h3><p>Автор и администратор видят динамику оплат, пользователей и тарифов за выбранный период.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><h3>Мультикурс</h3><p>Реализовали поддержку нескольких курсов. Проверку с реальными пользователями отложили до появления новых учебных материалов.</p></article></div></div></section>
+    <section class="slide"><div class="slide-content"><h2 class="reveal-text">Документы и инфраструктура</h2><div class="updates-grid"><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zm8 0v5h4M9 13h6m-6 4h6"/></svg><h3>Документы и согласия</h3><p>Публикуем документы через админку и фиксируем принятую редакцию при регистрации и входе в Телемост. Заявки «Хочу свою платформу» сохраняются с отдельным согласием и пересылаются на почту.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zm-3 9 2 2 4-4"/></svg><h3>Независимый аудит</h3><p>Провели проверку безопасности и устранили выявленные проблемы. Подготовили документы по 152-ФЗ и направили необходимые уведомления в Роскомнадзор.</p></article><article class="updates-card reveal-card"><svg class="deck-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg><h3>Файлы в S3</h3><p>Вынесли хранилище из контейнера приложения. Большинство вложений загружается напрямую по временным подписанным ссылкам. Такие ссылки используются и для выдачи фото.</p></article></div></div></section>
     <section class="slide"><div class="slide-content"><h2 class="reveal-text">Новый интерфейс платформы</h2><div class="updates-grid demo-gallery"><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-landing.jpg" alt="Главная страница платформы"><span>Главная страница платформы</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-course.jpg" alt="Материалы и прогресс курса"><span>Материалы и прогресс курса</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-profile.jpg" alt="Профиль ученика"><span>Профиль ученика</span></button></div><p class="demo-caption">Демонстрационная версия · тестовые данные</p></div></section>
     <section class="slide"><div class="slide-content"><h2 class="reveal-text">Встречи, чаты и аналитика</h2><div class="updates-grid demo-gallery"><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-meeting.jpg" alt="Запись на учебную встречу"><span>Запись на учебную встречу</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-chats.jpg" alt="Встроенный мессенджер"><span>Встроенный мессенджер</span></button><button class="screenshot-compact updates-shot reveal-card" type="button"><img src="images/update-analytics.jpg" alt="Аналитика курса"><span>Аналитика курса</span></button></div><p class="demo-caption">Демонстрационная версия · тестовые данные</p></div></section>
-    <!-- СЛАЙД 12: БЕТА-ЗАПУСК -->
-    <section class="slide">
-        <div class="slide-content">
-            <div class="beta-launch">
-                <div class="beta-badge reveal-text">✅ Запущено в конце апреля 2026</div>
-                <h2 class="reveal-text" style="margin-top: 0.5rem; margin-bottom: 0.5rem;">Бета-версия платформы</h2>
-                <p class="reveal-text" style="transition-delay: 0.2s; max-width: 700px; margin: 0 auto; font-size: 1rem;">
-                    Первый рабочий курс — <strong style="color: var(--accent);">«Гармонический анализ»</strong> от нашего преподавателя. Студенты уже могут учиться на платформе.
-                </p>
-                <div class="beta-info">
-                    <div class="beta-card reveal-card" style="transition-delay: 0.3s;">
-                        <div class="beta-emoji">📖</div>
-                        <h4>Конспекты</h4>
-                        <p>Структурированные текстовые материалы с поддержкой Markdown.</p>
-                    </div>
-                    <div class="beta-card reveal-card" style="transition-delay: 0.4s;">
-                        <div class="beta-emoji">🎥</div>
-                        <h4>Видеолекции</h4>
-                        <p>Защищённые лекции преподавателя через Kinescope DRM.</p>
-                    </div>
-                    <div class="beta-card reveal-card" style="transition-delay: 0.5s;">
-                        <div class="beta-emoji">📝</div>
-                        <h4>Тесты</h4>
-                        <p>Проверка знаний с автоматической проверкой результатов.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- СЛАЙД 13: ПЛАНЫ НА БУДУЩЕЕ -->
-    <section class="slide">
-        <div class="slide-content">
-            <h2 class="reveal-text">Планы на будущее</h2>
-            <div class="future-grid">
-                <div class="future-card reveal-card" style="transition-delay: 0.0s;">
-                    <div class="future-emoji">🤖</div>
-                    <h3>AI-мониторинг</h3>
-                    <p>Внедрить модель машинного обучения для распознавания подозрительного поведения: фрод, попытки обхода защиты.</p>
-                </div>
-                <div class="future-card reveal-card" style="transition-delay: 0.1s;">
-                    <div class="future-emoji">📱</div>
-                    <h3>Мобильное приложение</h3>
-                    <p>Написать iOS и Android приложение. Учиться с телефона — удобнее, чем с ноутбука.</p>
-                </div>
-                <div class="future-card reveal-card" style="transition-delay: 0.2s;">
-                    <div class="future-emoji">🏫</div>
-                    <h3>Мультикурсовая платформа</h3><p>Проверить интеграцию каталога, ролей курса и оплаты с новым бэкендом.</p>
-                </div>
-                <div class="future-card reveal-card" style="transition-delay: 0.3s;">
-                    <div class="future-emoji">👨‍🏫</div>
-                    <h3>Привлечение преподавателей</h3>
-                    <p>Начать искать преподавателей, которые будут вести авторские курсы на нашей платформе.</p>
-                </div>
-                <div class="future-card reveal-card" style="transition-delay: 0.4s;">
-                    <div class="future-emoji">🎨</div>
-                    <h3>Развитие интерфейса</h3><p>Дорабатывать новый дизайн по обратной связи учеников и авторов.</p>
-                </div>
-                <div class="future-card reveal-card" style="transition-delay: 0.5s;">
-                    <div class="future-emoji">💰</div>
-                    <h3>Реальные платежи</h3>
-                    <p>Подключить онлайн-кассу для приёма реальных платежей (54-ФЗ). Полноценный коммерческий запуск.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- СЛАЙД 14: СПАСИБО + QR -->
     <section class="slide slide-footer">
         <div class="slide-content">
@@ -781,7 +453,6 @@
                     <img src="images/qr-code.png" alt="QR Code — прод платформы">
                 </div>
                 <p style="margin-top: 15px; font-size: 1.3rem;">Сканируй — попади на платформу</p>
-                <p style="margin-top: 6px; font-size: 1rem; color: var(--accent);">Курс «Гармонический анализ» уже доступен</p>
             </div>
             <p class="reveal-text" style="transition-delay: 0.5s; margin-top: 20px; color: var(--text-gray); font-size: 0.95rem;">
                 Вопросы? Команда HSSE Education
