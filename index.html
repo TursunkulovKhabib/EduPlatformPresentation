@@ -83,7 +83,7 @@
         </div>
     </section>
 
-    <section class="slide slide-updates">
+    <section class="slide slide-updates" data-transition="focus">
         <div class="slide-content updates-intro">
             <p class="eyebrow reveal-text">22 июня – 12 декабря 2026</p>
             <h2 class="reveal-text">Что нового<br>в&nbsp;«БезВышке»</h2>
@@ -98,13 +98,11 @@
     <section class="slide slide-learning">
         <div class="slide-content">
             <h2 class="reveal-text">Обучение и доступ</h2>
-            <div class="learning-layout reveal-card">
-                <p class="learning-progress">Отображается прогресс прохождения курса</p>
-                <div class="detail-list">
-                    <article><h3>Тарифы</h3><p>Появились тарифы с разным уровнем доступа.</p></article>
-                    <article><h3>Главы и субтитры</h3><p>Автор добавляет главы, а Kinescope генерирует русские субтитры.</p></article>
-                </div>
-            </div>
+            <dl class="feature-list reveal-card">
+                <div><dt>Прогресс</dt><dd>На странице курса видно, какая часть уже пройдена.</dd></div>
+                <div><dt>Тарифы</dt><dd>Появились тарифы с разным уровнем доступа.</dd></div>
+                <div><dt>Главы и субтитры</dt><dd>Автор добавляет главы, а Kinescope генерирует русские субтитры.</dd></div>
+            </dl>
         </div>
     </section>
 
@@ -159,27 +157,83 @@
 
     <section class="slide slide-design">
         <div class="slide-content">
-            <h2 class="reveal-text">Дизайн и аналитика</h2>
-            <p class="design-lead reveal-text">На основных экранах перешли с&nbsp;<strong>Ant&nbsp;Design</strong> на свои компоненты.</p>
-            <div class="design-details reveal-card">
-                <article><h3>Аналитика</h3><p>Отчёты по оплатам, пользователям и тарифам.</p></article>
-                <article><h3>Мультикурс</h3><p>Поддержка нескольких курсов на одной платформе.</p></article>
+            <h2 class="reveal-text">Новый дизайн</h2>
+            <p class="slide-lead reveal-text">Перешли с&nbsp;<strong>Ant&nbsp;Design</strong> на собственные компоненты.</p>
+            <div class="support-columns reveal-card">
+                <article><h3>Учебные экраны</h3><p>Обновили курс, уроки, тесты и страницы встреч.</p></article>
+                <article><h3>Другие разделы</h3><p>Обновили лендинг, профиль и админку.</p></article>
             </div>
         </div>
     </section>
 
-    <section class="slide slide-infrastructure">
+    <section class="slide slide-analytics">
         <div class="slide-content">
-            <h2 class="reveal-text">Документы и инфраструктура</h2>
-            <div class="infrastructure-layout reveal-card">
-                <article><h3>152-ФЗ</h3><p>Подготовили документы и фиксируем согласия пользователей.</p></article>
-                <article><h3>Аудит</h3><p>Устранили проблемы, которые выявил независимый аудит безопасности.</p></article>
-                <article><h3>S3</h3><p>Перенесли файлы в отдельное S3-совместимое хранилище.</p></article>
+            <h2 class="reveal-text">Аналитика</h2>
+            <div class="analytics-layout reveal-card">
+                <div>
+                    <p>Автор и администратор смотрят динамику за выбранный период.</p>
+                    <dl class="feature-list">
+                        <div><dt>Оплаты</dt><dd>Накопленная сумма</dd></div>
+                        <div><dt>Пользователи</dt><dd>Количество по статусам</dd></div>
+                        <div><dt>Тарифы</dt><dd>Покупки выбранных тарифов</dd></div>
+                    </dl>
+                </div>
+                <button class="screenshot-compact" type="button">
+                    <img src="images/update-analytics.jpg" alt="График накопленной суммы оплат">
+                    <span>Демо с тестовыми данными</span>
+                </button>
             </div>
         </div>
     </section>
 
-    <section class="slide slide-demo">
+    <section class="slide slide-multicourse">
+        <div class="slide-content">
+            <h2 class="reveal-text">Мультикурс</h2>
+            <p class="slide-lead reveal-text">Добавили поддержку нескольких курсов в бэкенде.</p>
+            <div class="support-columns reveal-card">
+                <article><h3>Настройка курса</h3><p>У каждого курса свои материалы и обложка.</p></article>
+                <article><h3>Прогресс ученика</h3><p>Платформа считает его отдельно для каждого курса.</p></article>
+            </div>
+            <p class="multicourse-note reveal-text">Проверку с учениками отложили до появления новых учебных материалов.</p>
+        </div>
+    </section>
+
+    <section class="slide slide-documents">
+        <div class="slide-content">
+            <h2 class="reveal-text">Документы и согласия</h2>
+            <div class="history-layout reveal-card">
+                <div class="history-launch">
+                    <h3>152-ФЗ</h3>
+                    <p>Подготовили документы и формы согласия. Направили уведомления в Роскомнадзор.</p>
+                </div>
+                <div class="detail-list">
+                    <article><h3>Документы</h3><p>Публикуем через админку.</p></article>
+                    <article><h3>Согласия</h3><p>Платформа сохраняет принятую редакцию при регистрации и перед входом в Телемост.</p></article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-audit">
+        <div class="slide-content">
+            <h2 class="reveal-text">Аудит безопасности</h2>
+            <p class="slide-lead reveal-text">Провели независимую проверку платформы.</p>
+            <p class="audit-result reveal-text">Устранили выявленные проблемы.</p>
+        </div>
+    </section>
+
+    <section class="slide slide-storage">
+        <div class="slide-content">
+            <h2 class="reveal-text">Файловое хранилище</h2>
+            <p class="slide-lead reveal-text">Перенесли файлы в отдельное S3‑совместимое хранилище.</p>
+            <div class="support-columns reveal-card">
+                <article><h3>Загрузка</h3><p>Большинство вложений загружается напрямую по временным подписанным ссылкам.</p></article>
+                <article><h3>Доступ</h3><p>Изображения и аватарки открываются по таким же ссылкам.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide slide-demo" data-transition="iris">
         <div class="slide-content">
             <div class="demo-heading reveal-text">
                 <h2>Интерфейс платформы</h2>
@@ -205,14 +259,10 @@
     <section class="slide slide-demo slide-demo-tools">
         <div class="slide-content">
             <div class="demo-heading reveal-text">
-                <h2>Встречи, чаты и аналитика</h2>
+                <h2>Встречи и чаты</h2>
                 <p>Демо с тестовыми данными</p>
             </div>
             <div class="demo-gallery reveal-card">
-                <button class="screenshot-compact featured-shot" type="button">
-                    <img src="images/update-analytics.jpg" alt="">
-                    <span>Аналитика курса</span>
-                </button>
                 <button class="screenshot-compact" type="button">
                     <img src="images/update-meeting.jpg" alt="">
                     <span>Запись на встречу</span>
@@ -225,7 +275,7 @@
         </div>
     </section>
 
-    <section class="slide slide-footer">
+    <section class="slide slide-footer" data-transition="finale">
         <div class="slide-content closing-layout">
             <div class="reveal-text">
                 <h2>Спасибо за внимание!</h2>
