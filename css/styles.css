@@ -349,7 +349,6 @@ p, dd { color: var(--muted); font-size: var(--body); }
 .analytics-layout .screenshot-compact img { height: auto; aspect-ratio: 16 / 10; }
 
 .slide-multicourse { background: #f9f8ff; }
-.multicourse-note { margin-top: var(--space); font-size: clamp(16px, 1.65vw, 26px); }
 
 /* Документы и инфраструктура */
 .slide-documents { background: #f4faf7; --line: #c3ded2; }
