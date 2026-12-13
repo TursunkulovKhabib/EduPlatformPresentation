@@ -372,13 +372,6 @@ p, dd { color: var(--muted); font-size: var(--body); }
 /* Партнёрская программа ЮKassa */
 .slide-yookassa { background: #f0f5ff; }
 
-.yookassa-source {
-    margin-top: clamp(16px, 3vh, 30px);
-    font-size: clamp(14px, 1.25vw, 19px);
-}
-
-.yookassa-source a { color: var(--accent); text-underline-offset: .2em; }
-
 /* Документы и инфраструктура */
 .slide-documents { background: #f4faf7; --line: #c3ded2; }
 .slide-documents .history-launch { background: var(--mint); }
