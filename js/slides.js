@@ -14,7 +14,7 @@ class SlidesPresentation {
     }
 
     handleKeyPress(event) {
-        if (this.isAnimating) return;
+        if (this.isAnimating || lightbox.classList.contains('active')) return;
 
         if (event.key === 'ArrowDown') {
             event.preventDefault();
@@ -102,65 +102,43 @@ const lightboxImg = document.getElementById('lightbox-img');
 const screenshots = document.querySelectorAll('.screenshot-compact');
 const closeBtn = document.querySelector('.close-btn');
 const overlay = document.querySelector('.lightbox-overlay');
+let currentScreenshot = 0;
+let lightboxOpener;
 
-screenshots.forEach(item => {
+function showScreenshot(index) {
+    currentScreenshot = (index + screenshots.length) % screenshots.length;
+    const screenshot = screenshots[currentScreenshot];
+    lightboxImg.src = screenshot.querySelector('img').src;
+    lightboxImg.alt = screenshot.textContent.trim();
+}
+
+screenshots.forEach((item, index) => {
     item.addEventListener('click', () => {
-        const imgSource = item.querySelector('img').src;
-        lightboxImg.src = imgSource;
+        showScreenshot(index);
+        lightboxOpener = item;
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
+        closeBtn.focus();
     });
 });
 
 function closeLightbox() {
     lightbox.classList.remove('active');
     document.body.style.overflow = '';
+    lightboxOpener.focus();
 }
 
 closeBtn.addEventListener('click', closeLightbox);
 overlay.addEventListener('click', closeLightbox);
 
 document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+    if (!lightbox.classList.contains('active')) return;
+
+    if (e.key === 'Escape') {
         closeLightbox();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        const direction = e.key === 'ArrowLeft' ? -1 : 1;
+        showScreenshot(currentScreenshot + direction);
     }
 });
-
-/* ===== ГАЛЕРЕЯ GRAFANA ===== */
-(function () {
-  let current = 0;
-  const total = 4;
-
-  function render() {
-    const track = document.getElementById('grafanaTrack');
-    const dots = document.querySelectorAll('.gallery-dot');
-    if (!track) return;
-
-    track.style.transform = `translateX(-${current * 100}%)`;
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle('active', i === current);
-    });
-  }
-
-  window.grafanaGallery = function (dir) {
-    current = (current + dir + total) % total;
-    render();
-  };
-
-  window.grafanaGoTo = function (index) {
-    current = index;
-    render();
-  };
-
-  // Свайп на тач-устройствах
-  const viewport = document.querySelector('.gallery-viewport');
-  if (viewport) {
-    let startX = 0;
-    viewport.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
-    viewport.addEventListener('touchend', (e) => {
-      const diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 40) grafanaGallery(diff > 0 ? 1 : -1);
-    });
-  }
-})();
